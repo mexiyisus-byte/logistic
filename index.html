@@ -1,0 +1,920 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Logistics Operators — Conceptual Map</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:wght@400;500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0c10;
+    --surface: #12151c;
+    --surface2: #1a1e28;
+    --accent: #f0c040;
+    --accent2: #4af0b0;
+    --accent3: #f05a78;
+    --accent4: #6090f0;
+    --text: #e8eaf0;
+    --muted: #8890a8;
+    --border: rgba(255,255,255,0.07);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* ── HEADER ── */
+  header {
+    position: relative;
+    text-align: center;
+    padding: 80px 24px 60px;
+    overflow: hidden;
+  }
+  header::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 80% 60% at 50% 0%, rgba(240,192,64,0.12) 0%, transparent 70%);
+  }
+  .label-tag {
+    display: inline-block;
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--accent);
+    border: 1px solid var(--accent);
+    padding: 4px 14px;
+    border-radius: 2px;
+    margin-bottom: 20px;
+  }
+  h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(36px, 6vw, 72px);
+    font-weight: 800;
+    line-height: 1.05;
+    letter-spacing: -2px;
+    position: relative;
+  }
+  h1 span { color: var(--accent); }
+  .subtitle {
+    font-size: 16px;
+    color: var(--muted);
+    margin-top: 16px;
+    font-weight: 300;
+    max-width: 520px;
+    margin-inline: auto;
+  }
+
+  /* ── NAV TABS ── */
+  nav {
+    display: flex;
+    gap: 4px;
+    padding: 0 24px 40px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+  .tab {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 8px 18px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--muted);
+    cursor: pointer;
+    border-radius: 2px;
+    transition: all .2s;
+  }
+  .tab:hover { border-color: var(--accent); color: var(--accent); }
+  .tab.active { background: var(--accent); color: #0a0c10; border-color: var(--accent); font-weight: 500; }
+
+  /* ── MAIN LAYOUT ── */
+  main { max-width: 1200px; margin: 0 auto; padding: 0 24px 80px; }
+
+  .section { display: none; }
+  .section.active { display: block; animation: fadeUp .4s ease; }
+
+  @keyframes fadeUp {
+    from { opacity:0; transform:translateY(16px); }
+    to   { opacity:1; transform:translateY(0); }
+  }
+
+  /* ── SECTION TITLE ── */
+  .sec-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 36px;
+  }
+  .sec-num {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--accent);
+    background: rgba(240,192,64,.1);
+    border: 1px solid rgba(240,192,64,.3);
+    padding: 2px 10px;
+    border-radius: 2px;
+  }
+  .sec-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 26px;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+  }
+
+  /* ── CARDS ── */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 28px 32px;
+    position: relative;
+    overflow: hidden;
+  }
+  .card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--accent), transparent);
+  }
+  .card h3 {
+    font-family: 'Syne', sans-serif;
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 12px;
+    color: var(--accent);
+  }
+  .card p { color: #b0b8cc; line-height: 1.7; }
+
+  .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 20px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+
+  /* ── BIG DEF ── */
+  .big-def {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 40px;
+    margin-bottom: 32px;
+    position: relative;
+    overflow: hidden;
+  }
+  .big-def::after {
+    content: '"';
+    position: absolute;
+    right: 32px; top: 10px;
+    font-family: 'Syne', sans-serif;
+    font-size: 140px;
+    color: rgba(240,192,64,0.06);
+    line-height: 1;
+  }
+  .big-def p { font-size: 18px; line-height: 1.8; color: #c8d0e0; max-width: 720px; }
+  .big-def p strong { color: var(--accent); }
+
+  /* ── CHARACTERISTICS PILLS ── */
+  .char-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 16px;
+    margin-top: 8px;
+  }
+  .char-pill {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 20px 22px;
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+  }
+  .char-icon {
+    font-size: 24px;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+  .char-pill h4 {
+    font-family: 'Syne', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--accent2);
+    margin-bottom: 6px;
+  }
+  .char-pill p { font-size: 13px; color: var(--muted); line-height: 1.55; }
+
+  /* ── 5 TYPES ── */
+  .type-cards { display: flex; flex-direction: column; gap: 20px; }
+  .type-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 28px 32px;
+    display: grid;
+    grid-template-columns: 90px 1fr;
+    gap: 24px;
+    align-items: start;
+    transition: border-color .2s;
+    position: relative;
+    overflow: hidden;
+  }
+  .type-card:hover { border-color: rgba(255,255,255,0.18); }
+  .type-badge {
+    font-family: 'Syne', sans-serif;
+    font-size: 28px;
+    font-weight: 800;
+    text-align: center;
+    padding: 16px 0;
+    border-radius: 4px;
+    letter-spacing: -1px;
+  }
+  .type-card:nth-child(1) .type-badge { color: #f0c040; background: rgba(240,192,64,.1); }
+  .type-card:nth-child(2) .type-badge { color: #4af0b0; background: rgba(74,240,176,.1); }
+  .type-card:nth-child(3) .type-badge { color: #6090f0; background: rgba(96,144,240,.1); }
+  .type-card:nth-child(4) .type-badge { color: #f05a78; background: rgba(240,90,120,.1); }
+  .type-card:nth-child(5) .type-badge { color: #c060f0; background: rgba(192,96,240,.1); }
+  .type-card h3 {
+    font-family: 'Syne', sans-serif;
+    font-size: 19px;
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+  .type-card:nth-child(1) h3 { color: #f0c040; }
+  .type-card:nth-child(2) h3 { color: #4af0b0; }
+  .type-card:nth-child(3) h3 { color: #6090f0; }
+  .type-card:nth-child(4) h3 { color: #f05a78; }
+  .type-card:nth-child(5) h3 { color: #c060f0; }
+  .type-card p { color: #b0b8cc; line-height: 1.65; font-size: 14px; }
+  .type-tag {
+    display: inline-block;
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 2px 8px;
+    border-radius: 2px;
+    margin-bottom: 10px;
+    border: 1px solid currentColor;
+    opacity: .6;
+  }
+
+  /* ── ACTORS CHAIN ── */
+  .chain-flow {
+    display: flex;
+    align-items: stretch;
+    gap: 0;
+    margin-bottom: 36px;
+    flex-wrap: wrap;
+  }
+  .chain-node {
+    flex: 1;
+    min-width: 120px;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    padding: 20px 16px;
+    text-align: center;
+    position: relative;
+    transition: background .2s;
+    cursor: default;
+  }
+  .chain-node:hover { background: var(--surface); }
+  .chain-node:not(:last-child)::after {
+    content: '→';
+    position: absolute;
+    right: -14px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--accent);
+    font-size: 20px;
+    z-index: 2;
+  }
+  .chain-node .icon { font-size: 28px; margin-bottom: 8px; }
+  .chain-node .name {
+    font-family: 'Syne', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  .actors-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 18px;
+  }
+  .actor-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 22px 26px;
+    border-left: 3px solid var(--accent4);
+  }
+  .actor-card:nth-child(2n) { border-left-color: var(--accent2); }
+  .actor-card:nth-child(3n) { border-left-color: var(--accent3); }
+  .actor-card h4 {
+    font-family: 'Syne', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    margin-bottom: 8px;
+    color: var(--text);
+  }
+  .actor-card p { font-size: 13px; color: var(--muted); line-height: 1.6; }
+
+  /* ── OPINION ── */
+  .opinion-box {
+    background: linear-gradient(135deg, rgba(240,192,64,.08), rgba(74,240,176,.04));
+    border: 1px solid rgba(240,192,64,.25);
+    border-radius: 8px;
+    padding: 40px;
+    margin-bottom: 28px;
+  }
+  .opinion-box p { font-size: 16px; line-height: 1.8; color: #c0c8dc; }
+  .opinion-box strong { color: var(--accent); }
+  .vs-row {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    gap: 24px;
+    align-items: center;
+    margin-top: 28px;
+  }
+  .vs-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 24px;
+    text-align: center;
+  }
+  .vs-box h4 { font-family: 'Syne', sans-serif; font-size: 16px; font-weight: 700; margin-bottom: 10px; }
+  .vs-box p { font-size: 13px; color: var(--muted); }
+  .vs-mid { font-family: 'Syne', sans-serif; font-size: 24px; font-weight: 800; color: var(--accent); text-align: center; }
+  .winner-label {
+    display: inline-block;
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--accent2);
+    border: 1px solid var(--accent2);
+    padding: 2px 8px;
+    border-radius: 2px;
+    margin-bottom: 8px;
+  }
+
+  /* ── CASE STUDY: DHL ── */
+  .case-hero {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+    margin-bottom: 28px;
+  }
+  .case-banner {
+    background: linear-gradient(135deg, #d40511, #8a0000);
+    padding: 36px 40px;
+    display: flex;
+    align-items: center;
+    gap: 24px;
+  }
+  .dhl-logo {
+    font-family: 'Syne', sans-serif;
+    font-size: 48px;
+    font-weight: 800;
+    color: #f5c400;
+    letter-spacing: -2px;
+  }
+  .case-banner-text h2 {
+    font-family: 'Syne', sans-serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: #fff;
+  }
+  .case-banner-text p { color: rgba(255,255,255,.7); font-size: 14px; margin-top: 4px; }
+  .case-body { padding: 36px 40px; }
+  .case-body p { color: #b0b8cc; line-height: 1.75; margin-bottom: 16px; }
+  .func-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 16px;
+    margin: 24px 0;
+  }
+  .func-item {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 18px 20px;
+  }
+  .func-item .f-icon { font-size: 22px; margin-bottom: 8px; }
+  .func-item h4 { font-family: 'Syne', sans-serif; font-size: 14px; font-weight: 700; margin-bottom: 6px; color: var(--accent); }
+  .func-item p { font-size: 13px; color: var(--muted); line-height: 1.55; }
+
+  .flow-diagram {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 28px 32px;
+    margin-top: 24px;
+  }
+  .flow-diagram h3 {
+    font-family: 'Syne', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--accent);
+    margin-bottom: 20px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+  .flow-steps {
+    display: flex;
+    gap: 0;
+    align-items: stretch;
+    flex-wrap: wrap;
+    row-gap: 12px;
+  }
+  .flow-step {
+    flex: 1;
+    min-width: 140px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 14px 16px;
+    text-align: center;
+    position: relative;
+    font-size: 12px;
+    color: var(--text);
+  }
+  .flow-step:not(:last-child)::after {
+    content: '▶';
+    position: absolute;
+    right: -14px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--accent);
+    font-size: 12px;
+    z-index: 2;
+  }
+  .flow-step strong { display: block; font-family: 'Syne', sans-serif; font-size: 13px; margin-bottom: 4px; color: var(--accent2); }
+
+  /* FOOTER */
+  footer {
+    text-align: center;
+    padding: 40px 24px;
+    border-top: 1px solid var(--border);
+    color: var(--muted);
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 1px;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="label-tag">Logistics Management · Questionnaire</div>
+  <h1>Logistic<br><span>Operators</span></h1>
+  <p class="subtitle">A conceptual map covering definitions, types, key actors, and a real-world 4PL case study.</p>
+</header>
+
+<nav>
+  <div class="tab active" onclick="show('q1')">01 · Definition</div>
+  <div class="tab" onclick="show('q2')">02 · What they do</div>
+  <div class="tab" onclick="show('q3')">03 · Responsibilities</div>
+  <div class="tab" onclick="show('q4')">04 · Characteristics</div>
+  <div class="tab" onclick="show('q5')">05 · 5 Types</div>
+  <div class="tab" onclick="show('q6')">06 · Key Actors</div>
+  <div class="tab" onclick="show('q7')">07 · Main Actors</div>
+  <div class="tab" onclick="show('q8')">08 · Opinion</div>
+  <div class="tab" onclick="show('q9')">09 · Case Study</div>
+</nav>
+
+<main>
+
+<!-- Q1 -->
+<section id="q1" class="section active">
+  <div class="sec-header">
+    <span class="sec-num">Q·01</span>
+    <h2 class="sec-title">What is a Logistic Operator?</h2>
+  </div>
+  <div class="big-def">
+    <p>A <strong>logistics operator</strong> is a specialized company that provides comprehensive services to manage, coordinate, and execute the flow of goods, information, and resources between points of origin and consumption on behalf of other businesses. Rather than being the owner of the merchandise, the logistics operator acts as an <strong>expert intermediary</strong> who designs, manages, and optimizes the entire supply chain or specific segments of it.</p>
+  </div>
+  <div class="grid-2">
+    <div class="card">
+      <h3>Formal Definition</h3>
+      <p>An entity that assumes responsibility for the planning, execution, and control of all logistics activities — including transport, warehousing, customs, inventory management, and distribution — integrating them into an efficient, traceable end-to-end service.</p>
+    </div>
+    <div class="card">
+      <h3>In Simple Terms</h3>
+      <p>Think of a logistics operator as the "backstage manager" of trade: businesses focus on producing and selling, while the logistics operator makes sure the product gets from factory to final customer — safely, on time, and at optimal cost.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Q2 -->
+<section id="q2" class="section">
+  <div class="sec-header">
+    <span class="sec-num">Q·02</span>
+    <h2 class="sec-title">What Does a Logistics Operator Do?</h2>
+  </div>
+  <div class="big-def">
+    <p>Logistics operators act as the <strong>operational backbone</strong> of supply chains. They receive cargo at origin, handle documentation, execute transport (land, sea, air or multimodal), manage temporary storage, clear customs when required, and deliver goods to the final destination — all while providing the client with real-time visibility and reporting.</p>
+  </div>
+  <div class="grid-3">
+    <div class="card">
+      <h3>🚢 Transport Management</h3>
+      <p>Coordinate carriers, select optimal routes, consolidate shipments, and track freight across all modes: road, rail, sea, and air.</p>
+    </div>
+    <div class="card">
+      <h3>🏭 Warehousing & Distribution</h3>
+      <p>Operate storage facilities, manage inventory levels, handle order picking/packing, and execute last-mile distribution.</p>
+    </div>
+    <div class="card">
+      <h3>📋 Documentation & Customs</h3>
+      <p>Prepare commercial invoices, bills of lading, packing lists, and coordinate customs clearance for imports and exports.</p>
+    </div>
+    <div class="card">
+      <h3>📡 Visibility & Technology</h3>
+      <p>Provide digital platforms (TMS, WMS) that give clients real-time status of their shipments, inventory, and KPIs.</p>
+    </div>
+    <div class="card">
+      <h3>💰 Cost Optimization</h3>
+      <p>Negotiate freight rates, optimize load capacity, reduce transit times, and eliminate supply-chain inefficiencies.</p>
+    </div>
+    <div class="card">
+      <h3>♻️ Reverse Logistics</h3>
+      <p>Manage product returns, warranty replacements, recycling flows, and after-sale logistics processes.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Q3 -->
+<section id="q3" class="section">
+  <div class="sec-header">
+    <span class="sec-num">Q·03</span>
+    <h2 class="sec-title">Responsibilities of a Logistics Operator</h2>
+  </div>
+  <div class="grid-2">
+    <div class="card">
+      <h3>📦 Cargo Integrity</h3>
+      <p>Ensure that goods are received, stored, and delivered in the agreed condition, assuming liability for damage or loss during operations under their control.</p>
+    </div>
+    <div class="card">
+      <h3>⏱️ Time Compliance</h3>
+      <p>Meet delivery schedules and transit-time commitments agreed with the client, minimizing delays that could disrupt production or sales operations.</p>
+    </div>
+    <div class="card">
+      <h3>📄 Regulatory Compliance</h3>
+      <p>Ensure that all international trade regulations, customs laws, phytosanitary requirements, and import/export restrictions are met for every shipment.</p>
+    </div>
+    <div class="card">
+      <h3>🔐 Information Security</h3>
+      <p>Protect commercial, financial, and operational data provided by clients, maintaining confidentiality within shared systems and networks.</p>
+    </div>
+    <div class="card">
+      <h3>🌱 Sustainability</h3>
+      <p>Implement practices that minimize the environmental impact of logistics operations: reducing CO₂ emissions, optimizing fuel use, and managing waste from packaging.</p>
+    </div>
+    <div class="card">
+      <h3>📊 Reporting & KPIs</h3>
+      <p>Deliver periodic performance reports to clients covering costs, service levels, incident rates, and strategic improvement recommendations.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Q4 -->
+<section id="q4" class="section">
+  <div class="sec-header">
+    <span class="sec-num">Q·04</span>
+    <h2 class="sec-title">Main Characteristics of a Logistics Operator</h2>
+  </div>
+  <div class="char-grid">
+    <div class="char-pill">
+      <div class="char-icon">🧩</div>
+      <div>
+        <h4>Integrated Service</h4>
+        <p>Provides multiple logistics functions under a single contract and point of contact, rather than isolated services.</p>
+      </div>
+    </div>
+    <div class="char-pill">
+      <div class="char-icon">🌐</div>
+      <div>
+        <h4>Global Network</h4>
+        <p>Operates through agents, subsidiaries, or alliances across multiple countries to handle international shipments.</p>
+      </div>
+    </div>
+    <div class="char-pill">
+      <div class="char-icon">💡</div>
+      <div>
+        <h4>Specialized Know-How</h4>
+        <p>Deep expertise in trade regulations, customs procedures, transport modes, and supply chain optimization techniques.</p>
+      </div>
+    </div>
+    <div class="char-pill">
+      <div class="char-icon">🖥️</div>
+      <div>
+        <h4>Technology-Driven</h4>
+        <p>Uses advanced platforms: TMS (Transport Management Systems), WMS (Warehouse Management Systems), and real-time tracking tools.</p>
+      </div>
+    </div>
+    <div class="char-pill">
+      <div class="char-icon">📐</div>
+      <div>
+        <h4>Customization</h4>
+        <p>Adapts its processes and service structure to the specific operational, regulatory, and commercial needs of each client.</p>
+      </div>
+    </div>
+    <div class="char-pill">
+      <div class="char-icon">⚖️</div>
+      <div>
+        <h4>Assumes Responsibility</h4>
+        <p>Unlike a simple broker, the logistics operator takes legal and operational accountability for the services it delivers.</p>
+      </div>
+    </div>
+    <div class="char-pill">
+      <div class="char-icon">📈</div>
+      <div>
+        <h4>Scalable Capacity</h4>
+        <p>Can scale operations up or down based on client seasonality, demand peaks, or expansion into new markets.</p>
+      </div>
+    </div>
+    <div class="char-pill">
+      <div class="char-icon">🤝</div>
+      <div>
+        <h4>Strategic Partnership</h4>
+        <p>In higher-tier models (4PL/5PL), acts as a long-term strategic partner co-designing the supply chain rather than just executing tasks.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Q5 -->
+<section id="q5" class="section">
+  <div class="sec-header">
+    <span class="sec-num">Q·05</span>
+    <h2 class="sec-title">The 5 Types of Logistics Operators</h2>
+  </div>
+  <div class="type-cards">
+    <div class="type-card">
+      <div class="type-badge">1PL</div>
+      <div>
+        <span class="type-tag">First Party</span>
+        <h3>First-Party Logistics</h3>
+        <p>The company manages its own logistics internally using its own assets — trucks, warehouses, and personnel. There is no outsourcing. The manufacturer or retailer is itself the logistics operator. Example: a farm that owns its own delivery fleet to distribute produce directly to stores. <strong>Advantages:</strong> full control and direct cost management. <strong>Disadvantages:</strong> high capital investment and limited scalability.</p>
+      </div>
+    </div>
+    <div class="type-card">
+      <div class="type-badge">2PL</div>
+      <div>
+        <span class="type-tag">Second Party</span>
+        <h3>Second-Party Logistics</h3>
+        <p>The company outsources a specific logistics function — typically transport — to a provider that owns assets (trucks, ships, aircraft). The 2PL provider only executes the physical movement; the client retains all planning and management. Examples: trucking companies, airlines, shipping lines contracted for a specific route. <strong>Advantage:</strong> variable cost structure. <strong>Disadvantage:</strong> limited scope of service.</p>
+      </div>
+    </div>
+    <div class="type-card">
+      <div class="type-badge">3PL</div>
+      <div>
+        <span class="type-tag">Third Party</span>
+        <h3>Third-Party Logistics</h3>
+        <p>The most common logistics outsourcing model. The 3PL provider integrates transport, warehousing, inventory management, order fulfillment, and customs clearance under a single service. The provider may own assets or subcontract them, but manages the full operational execution. Examples: DHL Supply Chain, XPO Logistics, Kuehne+Nagel. <strong>Advantage:</strong> comprehensive outsourcing with significant cost and expertise gains. <strong>Disadvantage:</strong> less strategic integration compared to 4PL.</p>
+      </div>
+    </div>
+    <div class="type-card">
+      <div class="type-badge">4PL</div>
+      <div>
+        <span class="type-tag">Fourth Party</span>
+        <h3>Fourth-Party Logistics</h3>
+        <p>A 4PL provider is a supply chain integrator: it does not necessarily own physical assets but orchestrates an entire network of 3PL providers, technology platforms, and service suppliers on behalf of the client. Acts as a single interface managing all logistics partners. Examples: Accenture Supply Chain, DHL 4PL Solutions. <strong>Advantage:</strong> end-to-end supply chain visibility, strategic optimization, and single accountability. <strong>Disadvantage:</strong> higher cost and deeper dependency on the provider.</p>
+      </div>
+    </div>
+    <div class="type-card">
+      <div class="type-badge">5PL</div>
+      <div>
+        <span class="type-tag">Fifth Party</span>
+        <h3>Fifth-Party Logistics</h3>
+        <p>The most advanced model, focused on e-commerce and omnichannel networks. The 5PL provider manages the entire ecosystem of supply chains for multiple clients simultaneously, leveraging advanced technology — AI, big data, IoT, and automation — to optimize across a broader network of networks. Examples: Amazon Logistics (for third-party sellers), Flexport. <strong>Advantage:</strong> extreme scalability and technological intelligence. <strong>Disadvantage:</strong> very high technological dependency and suitable only for large volumes.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Q6 -->
+<section id="q6" class="section">
+  <div class="sec-header">
+    <span class="sec-num">Q·06</span>
+    <h2 class="sec-title">Key Actors in the Logistics Chain</h2>
+  </div>
+  <div class="big-def" style="margin-bottom:28px">
+    <p>The logistics chain is a sequence of entities that each add value as goods travel from <strong>origin to destination</strong>. Each actor has a distinct role, and the efficiency of the overall chain depends on seamless coordination between all of them.</p>
+  </div>
+  <div class="chain-flow">
+    <div class="chain-node">
+      <div class="icon">🏭</div>
+      <div class="name">Exporter / Producer</div>
+    </div>
+    <div class="chain-node">
+      <div class="icon">🚚</div>
+      <div class="name">Freight Carrier</div>
+    </div>
+    <div class="chain-node">
+      <div class="icon">🏢</div>
+      <div class="name">Freight Forwarder</div>
+    </div>
+    <div class="chain-node">
+      <div class="icon">🛃</div>
+      <div class="name">Customs Broker</div>
+    </div>
+    <div class="chain-node">
+      <div class="icon">⚓</div>
+      <div class="name">Port / Terminal</div>
+    </div>
+    <div class="chain-node">
+      <div class="icon">📦</div>
+      <div class="name">Warehouse Operator</div>
+    </div>
+    <div class="chain-node">
+      <div class="icon">🛍️</div>
+      <div class="name">Importer / Buyer</div>
+    </div>
+  </div>
+  <p style="color:var(--muted); font-size:13px; text-align:center; margin-top:-16px; margin-bottom:28px;">Each node in the chain depends on the previous one. Delays or failures at any point affect the entire flow.</p>
+</section>
+
+<!-- Q7 -->
+<section id="q7" class="section">
+  <div class="sec-header">
+    <span class="sec-num">Q·07</span>
+    <h2 class="sec-title">Main Logistics Actors — Explained</h2>
+  </div>
+  <div class="actors-grid">
+    <div class="actor-card">
+      <h4>🏭 Exporter / Producer</h4>
+      <p>The origin of the chain. Generates the goods and is responsible for their preparation, labeling, packaging, and compliance with destination-country requirements. Initiates the commercial relationship and usually defines the trade terms (Incoterms).</p>
+    </div>
+    <div class="actor-card">
+      <h4>🚢 Carrier (Transportista)</h4>
+      <p>Owns the physical transport assets — ships, aircraft, trucks, trains — and executes the physical movement of cargo. Issues the key transport documents: Bill of Lading (ocean), Airway Bill (air), or CMR (road). Responsible for cargo safety during transit.</p>
+    </div>
+    <div class="actor-card">
+      <h4>🏢 Freight Forwarder (Agente de Carga)</h4>
+      <p>Organizes and coordinates shipments on behalf of exporters or importers. Does not necessarily own transport assets but books space with carriers, consolidates cargo (LCL), arranges multimodal solutions, and manages documentation. Acts as the client's logistics architect.</p>
+    </div>
+    <div class="actor-card">
+      <h4>🛃 Customs Broker (Agente Aduanal)</h4>
+      <p>Licensed intermediary authorized to clear cargo through customs on behalf of importers and exporters. Prepares customs declarations, calculates duties and taxes, manages permits and certificates, and ensures compliance with foreign trade regulations. In Mexico, they are essential and regulated by SAT.</p>
+    </div>
+    <div class="actor-card">
+      <h4>⚓ Port / Airport Operator</h4>
+      <p>Manages the infrastructure where cargo is loaded, unloaded, consolidated, and stored temporarily. Controls container terminals, crane operations, and yard management. Efficiency here directly impacts transit times and demurrage costs for importers.</p>
+    </div>
+    <div class="actor-card">
+      <h4>🏗️ Warehouse / Distribution Center Operator</h4>
+      <p>Manages the storage, handling, and distribution of cargo. Responsible for receiving, classification, quality inspection, inventory control, order preparation (pick & pack), and dispatch. May operate bonded warehouses for deferred duty payment.</p>
+    </div>
+    <div class="actor-card">
+      <h4>🏛️ Customs Authority (SAT / Aduana)</h4>
+      <p>Government entity responsible for controlling the entry and exit of goods, collecting duties, enforcing trade regulations, and preventing smuggling. In Mexico: Servicio de Administración Tributaria (SAT) through its customs offices.</p>
+    </div>
+    <div class="actor-card">
+      <h4>🛍️ Importer / Buyer</h4>
+      <p>The final destination of the goods. Responsible for compliance with import requirements, payment of duties, and commercial reception of the cargo. Their specific needs (lead time, cost, traceability) define the design requirements of the entire logistics chain.</p>
+    </div>
+    <div class="actor-card">
+      <h4>🏦 Financial Institutions / Banks</h4>
+      <p>Facilitate trade financing instruments such as Letters of Credit (L/C), documentary collections, and export financing. Critical for guaranteeing payment between parties who may not fully trust each other in an international transaction.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Q8 -->
+<section id="q8" class="section">
+  <div class="sec-header">
+    <span class="sec-num">Q·08</span>
+    <h2 class="sec-title">Opinion: Who is More Important?</h2>
+  </div>
+  <div class="opinion-box">
+    <p>In my view, this is a <strong>false dilemma</strong> — logistics operators and key chain actors are not rivals, they are complementary layers of the same system. However, if forced to choose who generates more value in a strategic sense, I would argue that <strong>logistics operators hold a structural advantage</strong>: they are the entities that <em>integrate, coordinate, and optimize</em> all the actors in the chain. Without a competent operator — whether a 3PL, 4PL, or 5PL — the individual actors (carriers, customs brokers, port operators) remain fragmented nodes that may work efficiently in isolation but cannot deliver end-to-end reliability.</p>
+    <br>
+    <p>Think of it this way: key actors provide the <strong>capabilities</strong> (transport, storage, customs clearance), but logistics operators provide the <strong>intelligence and architecture</strong> that turns those capabilities into a functioning supply chain. In an era of global disruptions — pandemics, geopolitical conflicts, port congestion — the orchestration layer is what separates resilient supply chains from fragile ones. The <strong>logistic operator is the conductor; the key actors are the orchestra.</strong></p>
+  </div>
+  <div class="vs-row">
+    <div class="vs-box">
+      <h4 style="color:var(--accent4)">Key Chain Actors</h4>
+      <p>Provide specialized capabilities: physical transport, warehousing, customs clearance. Essential but fragmented without coordination.</p>
+    </div>
+    <div class="vs-mid">VS</div>
+    <div class="vs-box">
+      <span class="winner-label">Strategic Advantage</span>
+      <h4 style="color:var(--accent2)">Logistics Operators</h4>
+      <p>Integrate all actors, absorb complexity, provide end-to-end accountability, and create the strategic architecture of the supply chain.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Q9 -->
+<section id="q9" class="section">
+  <div class="sec-header">
+    <span class="sec-num">Q·09</span>
+    <h2 class="sec-title">Case Study: DHL Supply Chain as 4PL</h2>
+  </div>
+  <div class="case-hero">
+    <div class="case-banner">
+      <div class="dhl-logo">DHL</div>
+      <div class="case-banner-text">
+        <h2>DHL Supply Chain — 4PL Model</h2>
+        <p>Deutsche Post DHL Group · 220+ countries · $24B+ annual logistics revenue</p>
+      </div>
+    </div>
+    <div class="case-body">
+      <p>DHL Supply Chain operates as a <strong>4PL (Fourth-Party Logistics) provider</strong> for major global corporations. Unlike a traditional 3PL that simply executes physical operations, DHL in its 4PL role acts as a <strong>supply chain architect and integrator</strong>: it designs the entire logistics network, selects and manages multiple 3PL subcontractors, implements proprietary technology platforms, and delivers a single point of accountability to the client.</p>
+
+      <div class="func-list">
+        <div class="func-item">
+          <div class="f-icon">🗺️</div>
+          <h4>Network Design</h4>
+          <p>Maps optimal routes, selects distribution hubs, and engineers the supply chain structure tailored to each client's footprint and product characteristics.</p>
+        </div>
+        <div class="func-item">
+          <div class="f-icon">🤖</div>
+          <h4>Technology Integration</h4>
+          <p>Deploys its MySupplyChain platform, IoT tracking, and AI-driven demand forecasting across the entire network of providers.</p>
+        </div>
+        <div class="func-item">
+          <div class="f-icon">🌐</div>
+          <h4>Multi-Provider Management</h4>
+          <p>Selects, contracts, audits, and manages local 3PLs in each country, creating a seamless global network under DHL's governance.</p>
+        </div>
+        <div class="func-item">
+          <div class="f-icon">🛃</div>
+          <h4>Trade Compliance</h4>
+          <p>Manages import/export documentation, customs brokerage, HS code classification, and duty optimization for cross-border flows.</p>
+        </div>
+        <div class="func-item">
+          <div class="f-icon">📊</div>
+          <h4>Performance Analytics</h4>
+          <p>Delivers real-time KPI dashboards, cost-per-unit analysis, and strategic recommendations to continuously improve the supply chain.</p>
+        </div>
+        <div class="func-item">
+          <div class="f-icon">⚡</div>
+          <h4>Risk & Resilience</h4>
+          <p>Designs contingency routes, maintains backup provider networks, and monitors supply chain disruption risk in real time.</p>
+        </div>
+      </div>
+
+      <div class="flow-diagram">
+        <h3>DHL's Role for Importers & Exporters</h3>
+        <div class="flow-steps">
+          <div class="flow-step">
+            <strong>Exporter</strong>
+            Cargo ready at origin factory
+          </div>
+          <div class="flow-step">
+            <strong>DHL 4PL</strong>
+            Coordinates origin 3PL, bookings, docs
+          </div>
+          <div class="flow-step">
+            <strong>Carrier</strong>
+            Ocean / air transport (contracted by DHL)
+          </div>
+          <div class="flow-step">
+            <strong>DHL 4PL</strong>
+            Customs clearance coordination at destination
+          </div>
+          <div class="flow-step">
+            <strong>Local 3PL</strong>
+            Destination warehousing & distribution
+          </div>
+          <div class="flow-step">
+            <strong>Importer</strong>
+            Goods received — DHL provides full report
+          </div>
+        </div>
+      </div>
+
+      <p style="margin-top:24px; font-size:14px; color:var(--muted)">For an <strong style="color:var(--text)">exporter</strong>, DHL manages everything after the goods leave the factory: export documentation, carrier booking, transit visibility, destination customs, and final delivery — with a single point of contact. For an <strong style="color:var(--text)">importer</strong>, DHL handles supplier coordination, inbound freight, customs brokerage, and distribution to their warehouses or stores, eliminating the need to manage multiple vendors. The result: reduced complexity, lower total logistics cost, and full end-to-end visibility through a single digital platform.</p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>LOGISTICS OPERATORS · CONCEPTUAL MAP · INTERNATIONAL TRADE</footer>
+
+<script>
+function show(id) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  const idx = parseInt(id.replace('q','')) - 1;
+  document.querySelectorAll('.tab')[idx].classList.add('active');
+  window.scrollTo({top: 0, behavior: 'smooth'});
+}
+</script>
+</body>
+</html>
